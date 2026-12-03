@@ -12,7 +12,32 @@ print(df.isna().sum())
 print()
 print(df["Status"].value_counts(dropna=False))
 
-#Remove fully blank rows
+# Remove fully blank rows
 print()
 df = df.dropna(how="all")
 print(len(df))
+
+# Strip spaces from the start and end of every text value
+df = df.apply(lambda col: col.str.strip())
+
+# Standardise Status
+status_map = {
+    "approved": "Approved", 
+    "in review": "In Review", 
+    "review": "In Review", 
+    "for review": "In Review",
+    "draft": "Draft", 
+    "rejected": "Rejected", 
+    "superseded": "Superseded",
+}
+df["Status"] = df["Status"].str.lower().map(status_map)
+
+print()
+print(df["Status"].value_counts(dropna=False))
+
+# Standardise Owner
+df["Owner"] = df["Owner"].str.title()
+df["Owner"] = df["Owner"].replace({"J. Okafor": "James Okafor"})
+
+print()
+print(df["Owner"].value_counts(dropna=False))
