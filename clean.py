@@ -41,3 +41,14 @@ df["Owner"] = df["Owner"].replace({"J. Okafor": "James Okafor"})
 
 print()
 print(df["Owner"].value_counts(dropna=False))
+
+# Standardise Suitability
+df["Suitability"] = df["Suitability"].str.upper().str.replace(" ", "")
+print()
+print(df["Suitability"].value_counts(dropna=False))
+
+# Standardise Revision
+df["Revision"] = df["Revision"].str.upper()
+df["Revision"] = df["Revision"].str.replace(r"^([PC])(\d)$", r"\g<1>0\2", regex=True)
+print()
+print(df["Revision"].value_counts(dropna=False))
