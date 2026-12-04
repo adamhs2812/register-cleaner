@@ -71,7 +71,7 @@ print()
 print(df["Due Date"].head(10))
 
 for col in ["Due Date", "Submitted Date"]:
-    df[col] = pd.to_datetime(df[col], format = "mixed", dayfirst = True, errors="coerce")
+    df[col] = pd.to_datetime(df[col], format="mixed", dayfirst=True, errors="coerce")
 
 print(df["Due Date"].head(10))
 
@@ -85,3 +85,13 @@ print(df["Comments Count"].value_counts(dropna=False).head())
 
 print()
 df.info()
+
+# Remove exact duplicate rows
+print()
+print(f"Rows before removing duplicates: {len(df)}")
+df = df.drop_duplicates().reset_index(drop=True)
+print(f"Rows after removing duplicates: {len(df)}")
+
+# Flag document numbers that still appear more than once
+df["duplicate_doc_no"] = df["Document Number"].duplicated(keep=False)
+print(f"Duplicate document numbers left: {df['duplicate_doc_no'].sum()}")
