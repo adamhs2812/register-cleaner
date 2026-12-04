@@ -95,3 +95,18 @@ print(f"Rows after removing duplicates: {len(df)}")
 # Flag document numbers that still appear more than once
 df["duplicate_doc_no"] = df["Document Number"].duplicated(keep=False)
 print(f"Duplicate document numbers left: {df['duplicate_doc_no'].sum()}")
+
+# Flags
+today = pd.Timestamp.today().normalize()
+
+df["missing_owner"] = df["Owner"].isna()
+df["missing_status"] = df["Status"].isna()
+df["overdue"] = (df["Due Date"] < today) & (~df["Status"].isin(["Approved", "Superseded"]))
+df["submitted_late"] = df["Submitted Date"] > df["Due Date"]
+
+print()
+print(df[["missing_owner", "missing_status", "overdue", "submitted_late"]].sum())
+
+print()
+print("Overdue by owner:")
+print(df[df["overdue"]].groupby("Owner", dropna=False).size())
