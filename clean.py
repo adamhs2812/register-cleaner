@@ -1,4 +1,5 @@
 import pandas as pd
+from pathlib import Path
 
 # Load the data 
 df = pd.read_csv("data/deliverables_register_messy.csv")
@@ -110,3 +111,23 @@ print(df[["missing_owner", "missing_status", "overdue", "submitted_late"]].sum()
 print()
 print("Overdue by owner:")
 print(df[df["overdue"]].groupby("Owner", dropna=False).size())
+
+# Rows with data-quality problems
+issues = df[
+    ~df["valid_doc_no"]
+    | df["missing_owner"]
+    | df["missing_status"]
+    | df["duplicate_doc_no"]
+]
+
+# Save outputs
+Path("output").mkdir(exist_ok=True)
+df.to_csv("output/clean_register.csv", index=False)
+issues.to_csv("output/issues.csv", index=False)
+df[df["overdue"]].to_csv("output/overdue.csv", index=False)
+
+# Summary
+print()
+print(f"Clean register: {len(df)} rows")
+print(f"Data issues:    {len(issues)} rows")
+print(f"Overdue:        {df['overdue'].sum()} rows")
