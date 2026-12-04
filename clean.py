@@ -65,3 +65,23 @@ df["valid_doc_no"] = df["Document Number"].str.match(pattern, na=False)
 
 print()
 print(df["valid_doc_no"].value_counts())
+
+# Convert date columns from text to real dates
+print()
+print(df["Due Date"].head(10))
+
+for col in ["Due Date", "Submitted Date"]:
+    df[col] = pd.to_datetime(df[col], format = "mixed", dayfirst = True, errors="coerce")
+
+print(df["Due Date"].head(10))
+
+# Convert Comments from text to numbers
+print()
+print(df["Comments Count"].value_counts(dropna=False).head())
+
+df["Comments Count"] = pd.to_numeric(df["Comments Count"], errors="coerce").astype("Int64")
+
+print(df["Comments Count"].value_counts(dropna=False).head())
+
+print()
+df.info()
