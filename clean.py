@@ -52,3 +52,16 @@ df["Revision"] = df["Revision"].str.upper()
 df["Revision"] = df["Revision"].str.replace(r"^([PC])(\d)$", r"\g<1>0\2", regex=True)
 print()
 print(df["Revision"].value_counts(dropna=False))
+
+# Fix Document Number format
+df["Document Number"] = df["Document Number"].str.upper().str.replace("_", "-")
+
+parts = df["Document Number"].str.rsplit("-", n=1, expand=True)
+df["Document Number"] = parts[0] + "-" + parts[1].str.zfill(4)
+
+# Check every Document Number matches the naming convention
+pattern = r"^[A-Z]{3}-[A-Z]{3}-[A-Z0-9]{2}-[A-Z0-9]{2}-[A-Z]{2}-[A-Z]-\d{4}$"
+df["valid_doc_no"] = df["Document Number"].str.match(pattern, na=False)
+
+print()
+print(df["valid_doc_no"].value_counts())
